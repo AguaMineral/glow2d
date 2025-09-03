@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://dee6tte4idve8"]
+
+[ext_resource type="Texture2D" uid="uid://chyr1oblik24t" path="res://icon.svg" id="1_xb1wa"]
+
+[sub_resource type="Environment" id="Environment_ytq4y"]
+background_mode = 3
+glow_enabled = true
+glow_levels/1 = 2.8
+glow_levels/3 = 5.15
+glow_normalized = true
+glow_strength = 1.45
+glow_blend_mode = 0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xb1wa"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+scale_min = 0.0
+scale_max = 0.5
+
+[node name="TestGlow" type="Node2D"]
+
+[node name="Back" type="Sprite2D" parent="."]
+position = Vector2(243, 242)
+texture = ExtResource("1_xb1wa")
+
+[node name="Glowing" type="Sprite2D" parent="."]
+modulate = Color(1.5, 1.5, 1.5, 1)
+position = Vector2(842, 261)
+scale = Vector2(1.00166, 1)
+texture = ExtResource("1_xb1wa")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ytq4y")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(447, 247)
+texture = ExtResource("1_xb1wa")
+process_material = SubResource("ParticleProcessMaterial_xb1wa")
+
+[node name="GPUParticles2DGlow" type="GPUParticles2D" parent="."]
+modulate = Color(2, 2, 2, 1)
+position = Vector2(666, 250)
+texture = ExtResource("1_xb1wa")
+process_material = SubResource("ParticleProcessMaterial_xb1wa")
